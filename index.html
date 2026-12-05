@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager Extended</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Task Manager Extended</h1>
+      <p>Student ID: <span id="student-id">79831</span></p>
+      <nav><a id="statistics-link" href="statistics.html">Statistics</a></nav>
+    </header>
+
+    <section class="card">
+      <h2>Categories</h2>
+      <ul id="category-list" class="chips"></ul>
+      <form id="category-form" class="inline-form">
+        <input type="text" id="category-name" placeholder="New category name" required>
+        <button type="submit">Add category</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2 id="form-heading">New task</h2>
+      <form id="task-form">
+        <input type="text" id="task-title" placeholder="Task title" required>
+        <textarea id="task-description" placeholder="Task description (optional)"></textarea>
+        <label>Category
+          <select id="task-category"></select>
+        </label>
+        <div class="form-buttons">
+          <button type="submit" id="task-submit">Add task</button>
+          <button type="button" id="task-cancel" hidden>Cancel</button>
+        </div>
+      </form>
+    </section>
+
+    <p id="status-message" role="status"></p>
+
+    <section class="filters">
+      <label>Category
+        <select id="filter-category">
+          <option value="all">All categories</option>
+        </select>
+      </label>
+      <label>Status
+        <select id="filter-status">
+          <option value="all">All</option>
+          <option value="false">Incomplete</option>
+          <option value="true">Completed</option>
+        </select>
+      </label>
+    </section>
+
+    <div id="task-list"></div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
