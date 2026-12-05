@@ -107,9 +107,13 @@ function buildTaskQuery() {
   return query;
 }
 
+let loadCounter = 0;
+
 async function loadTasks() {
+  const requestId = ++loadCounter;
   try {
     const tasks = await api('GET', 'tasks', buildTaskQuery());
+    if (requestId !== loadCounter) return; // a newer request was started – ignore this one
     renderTasks(tasks);
   } catch (error) {
     showStatus(`Could not load tasks: ${error.message}`, true);
