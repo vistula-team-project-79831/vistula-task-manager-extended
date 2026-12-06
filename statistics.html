@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Statistics - Task Manager Extended</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .stats-table { width: 100%; border-collapse: collapse; }
+    .stats-table td { padding: 6px 4px; border-bottom: 1px solid #eee; }
+    .stats-table td:last-child { text-align: right; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Statistics</h1>
+      <p>Statistics page made by student ID: <span id="contributor-id">79836</span></p>
+      <nav><a href="index.html">Back to Task Manager</a></nav>
+    </header>
+
+    <section class="card">
+      <h2>Tasks</h2>
+      <table class="stats-table">
+        <tr><td>Total tasks</td><td id="total-tasks">-</td></tr>
+        <tr><td>Completed tasks</td><td id="completed-tasks">-</td></tr>
+        <tr><td>Incomplete tasks</td><td id="incomplete-tasks">-</td></tr>
+        <tr><td>Completed (%)</td><td id="completed-percent">-</td></tr>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>Tasks in each category</h2>
+      <table class="stats-table" id="category-stats"></table>
+    </section>
+
+    <p>
+      <button type="button" id="refresh-button">Refresh Statistics</button>
+    </p>
+    <p id="stats-status"></p>
+  </main>
+
+  <script src="statistics.js"></script>
+</body>
+</html>
